@@ -238,6 +238,53 @@
       </td>
     </tr>
 
+
+
+    <tr class="project-entry" onmouseout="aoxiang_nips26_stop()" onmouseover="aoxiang_nips26_start()">
+        <td class="project-thumb">
+            <div class="one">
+            <div class="two" id='aoxiang_nips26_image'><video  width=100% height=100% muted autoplay loop playsinline>
+            <source src="images/papers/aoxiang_nips26.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+            </video></div>
+            <img src='images/papers/aoxiang_nips26.png' width="200" alt="">
+            </div>
+            <script type="text/javascript">
+            function aoxiang_nips26_start() {
+                document.getElementById('aoxiang_nips26_image').style.opacity = "1";
+            }
+
+            function aoxiang_nips26_stop() {
+                document.getElementById('aoxiang_nips26_image').style.opacity = "0";
+            }
+            aoxiang_nips26_stop()
+            </script>
+        </td>
+        <td class="project-cell">
+            <a href="https://aoxiangfan.github.io/">
+            <span class="papertitle">Revisiting Multi-View Stereo: A Sequence-to-Sequence Formulation</span>
+            </a>
+            <span class="half-line"></span>
+            <a href="https://aoxiangfan.github.io/">Aoxiang Fan</a>,
+            <strong>Corentin Dumery</strong>,
+            <a href="https://ntalabot.github.io/">Nicolas Talabot</a>,
+            <a href="https://people.epfl.ch/pascal.fua">Pascal Fua</a>
+            <br>
+            NeurIPS 2026
+            <br>
+
+            <span class="half-line"></span>
+            | <a href="https://aoxiangfan.github.io/">Project page</a>
+            | <a href="https://arxiv.org/pdf/2609.24850">Paper</a>
+            | <a href="https://aoxiangfan.github.io/">Code</a>
+            |
+            <span class="half-line"></span>
+            <short-desc>
+            We reframe <b>stereo vision as a feed-forward model that predicts 3D point maps</b>, leveraging known cameras through a unified global cost volume and ray embeddings.
+            </short-desc>
+        </td>
+    </tr>
+
     <tr class="project-entry" onmouseout="aoxiang_eccv26_stop()" onmouseover="aoxiang_eccv26_start()">
         <td class="project-thumb">
             <div class="one">
