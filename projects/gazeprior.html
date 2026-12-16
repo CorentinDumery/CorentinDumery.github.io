@@ -80,26 +80,28 @@
                     <video muted autoplay loop playsinline src="../images/gazeprior/teaser/subject3.mp4"></video>
                   </div>
 
-                  <div class="gazeprior-lead">
+                  <div class="project-text">
                     <b>GazePrior</b> is a learned 3D prior for human eyes that disentangles identity, gaze, and lighting to reconstruct high-fidelity views from sparse headset captures. We retarget annotated data from legacy devices onto any new camera layout, producing synthetic training images realistic enough for <b>zero-shot AR/VR eye tracking</b> without collecting a single frame on the target hardware.
                   </div>
 
                   <project-page-section> GazePrior: disentangled gaze, subject and light model </project-page-section>
-                  <div class="gazeprior-prose">
+                  <div class="project-text">
                     <p>Although eye images vary widely across people, gaze, and light conditions, they share strong structural similarities. We model this structure as a <b>conditional radiance field</b> driven by disentangled latent codes for <b>subject identity</b>, <b>gaze direction</b>, and <b>illumination</b>. Identity and gaze affect geometry, while lighting influences appearance only, which keeps reconstructions stable under the dark, infrared-like conditions common in head-mounted displays.</p>
                     <p>Gaze is encoded with fixed sinusoidal features, such that the ground-truth gaze from existing ET datasets can be directly used as a strong prior. Subject and light use learned codebooks over hundreds of identities and lighting conditions, giving a compact prior that regularizes sparse-view reconstruction and supports smooth interpolation.</p>
                   </div>
-                  <figure class="gazeprior-figure gazeprior-figure">
+                  <figure class="project-figure">
                     <img src="../images/gazeprior/model.png" alt="GazePrior model: pretraining, latent optimization, and finetuning">
                   </figure>
-                  <div class="gazeprior-prose">
+                  <div class="project-text">
                     <p>When the number of input views drops to as few as two, a generic per-subject NeRF collapses. GazePrior closes that gap. At 17 views we are only slightly ahead of <a href="https://arxiv.org/abs/2503.16742">Lin <i>et al.</i></a>, but at <b>two views</b> the margin grows to nearly <b>10 dB</b>, with far fewer floaters and sharper eyelid detail.</p>
                   </div>
-                  <figure class="gazeprior-figure gazeprior-figure-framed">
+                  <figure class="project-figure">
                     <img src="../images/gazeprior/view_sparsif.png" alt="Novel-view synthesis vs. view count">
                   </figure>
 
-                  <p class="gazeprior-prose" style="margin-top: -0.5em;">This representation enables <b>disentangled latent-space interpolation</b> on the pretrained model, with precise control over identity, gaze direction and light. We render low-frequency interpolations in latent space below by interpolating the latent codes independently and rendering the result.</p>
+                  <div class="project-text">
+                    <p>This representation enables <b>disentangled latent-space interpolation</b> on the pretrained model, with precise control over identity, gaze direction and light. We render low-frequency interpolations in latent space below by interpolating the latent codes independently and rendering the result.</p>
+                  </div>
                   <div class="gazeprior-interp-grid">
                     <div class="gazeprior-interp-item">
                       <video class="gazeprior-interp-video" muted autoplay loop playsinline src="../images/gazeprior/interpolations/gaze.mp4"></video>
@@ -120,33 +122,36 @@
                   </div>
 
                   <project-page-section> Retargeting data for zero-shot eye tracking </project-page-section>
-                  <div class="gazeprior-prose">
+                  <div class="project-text">
                     <p>Our retargeting pipeline reuses high-quality annotated sessions from earlier headsets. Given sparse source views, typically 2-5 cameras, and a target camera, we first optimize identity and light latents, then finetune a subject-specific field. The result renders arbitrary target viewpoints while preserving ground-truth gaze and pupil labels.</p>
                     <p>Eye tracking models for new hardware can therefore be trained <b>before the device exists</b>, using only existing captures and retargeting them for the new device. Training directly on non-retargeted data fails on the target domain, which shows that view-consistent synthesis is essential.</p>
                   </div>
-                  <figure class="gazeprior-figure gazeprior-figure">
+                  <figure class="project-figure">
                     <img src="../images/gazeprior/zeroshot.png" alt="Zero-shot eye tracking pipeline overview">
                   </figure>
 
                   <project-page-section> Results </project-page-section>
-                  <div class="gazeprior-prose">
-                    <p><b>Qualitative synthesis.</b> Compared to <a href="https://github.com/ATinyBites/ControllableGaze">ControllableGaze</a> and <a href="https://arxiv.org/abs/2503.16742">Lin <i>et al.</i></a>, our <a href="https://www.projectaria.com/">Aria</a> samples retain high-fidelity details and have a greatly reduced domain gap to real headset captures.</p>
+                  <div class="project-text">
+                    <span class="project-subheading">Qualitative synthesis</span>
+                    <p>Compared to <a href="https://github.com/ATinyBites/ControllableGaze">ControllableGaze</a> and <a href="https://arxiv.org/abs/2503.16742">Lin <i>et al.</i></a>, our <a href="https://www.projectaria.com/">Aria</a> samples retain high-fidelity details and have a greatly reduced domain gap to real headset captures.</p>
                   </div>
-                  <figure class="gazeprior-figure gazeprior-figure-framed">
+                  <figure class="project-figure">
                     <img src="../images/gazeprior/qualitative_results.png" alt="Qualitative comparison to baselines and real Aria images">
                   </figure>
 
-                  <div class="gazeprior-prose">
-                    <p><b>Sparse-view reconstruction.</b> On 4-view finetuning from headset captures, GazePrior reaches 22.10 dB PSNR vs. 15.31 dB for <a href="https://arxiv.org/abs/2503.16742">Lin <i>et al.</i></a></p>
+                  <div class="project-text">
+                    <span class="project-subheading">Sparse-view reconstruction</span>
+                    <p>On 4-view finetuning from headset captures, GazePrior reaches 22.10 dB PSNR vs. 15.31 dB for <a href="https://arxiv.org/abs/2503.16742">Lin <i>et al.</i></a></p>
                   </div>
-                  <figure class="gazeprior-figure gazeprior-figure">
+                  <figure class="project-figure">
                     <img src="../images/gazeprior/reconstruction_results.png" alt="Reconstruction and ablation results">
                   </figure>
 
-                  <div class="gazeprior-prose">
-                    <p><b>Eye tracking.</b> We train the public <a href="https://github.com/facebookresearch/projectaria_eyetracking">Aria eye tracking</a> model from scratch on the generated data only. GazePrior data cuts average gaze error to <b>5.85&deg;</b> compared with 12.5&deg; for other baselines without any target-device collection, and nearly matches training on real <a href="https://www.projectaria.com/">Aria</a> annotations at 4.35&deg;.</p>
+                  <div class="project-text">
+                    <span class="project-subheading">Eye tracking</span>
+                    <p>We train the public <a href="https://github.com/facebookresearch/projectaria_eyetracking">Aria eye tracking</a> model from scratch on the generated data only. GazePrior data cuts average gaze error to <b>5.85&deg;</b> compared with 12.5&deg; for other baselines without any target-device collection, and nearly matches training on real <a href="https://www.projectaria.com/">Aria</a> annotations at 4.35&deg;.</p>
                   </div>
-                  <figure class="gazeprior-figure gazeprior-figure">
+                  <figure class="project-figure">
                     <img src="../images/gazeprior/et_results.png" alt="Eye tracking quantitative results">
                   </figure>
 

@@ -40,13 +40,11 @@
                   <h4>
                   <strong>Corentin Dumery*</strong><sup>1</sup>,
                   <a href="https://reuben.ox.ac.uk/people/niki-amini-naieni">Niki Amini-Naieni*</a><sup>2</sup>,
-                  <a href="https://www.linkedin.com/in/shervin-n">Shervin Naini</a><sup>3</sup>,
                   <a href="https://people.epfl.ch/pascal.fua">Pascal Fua</a><sup>1</sup>
                   <br>
                   <br>
                   <sup>1</sup><img src="../images/epfl-red.png" style="height: 30px; vertical-align: middle; padding: 5px; padding-right: 20px;">
-                  <sup>2</sup><img src="../images/oxford.png" style="height: 30px; vertical-align: middle; padding: 5px; padding-right: 20px;">
-                  <sup>3</sup><img src="../images/northwestern.png" style="height: 30px; vertical-align: middle;">
+                  <sup>2</sup><img src="../images/oxford.png" style="height: 30px; vertical-align: middle; padding: 5px;">
                   <br><br>
                   <span style="font-size: 0.9em;">(* denotes equal contribution)</span>
                    <br></h4>
@@ -135,134 +133,124 @@
                     </div>
                   </div>
 
-                  <div class="mixcount-lead">
-                    MixCount is a large-scale synthetic dataset for <b>mixed-object, open-vocabulary counting</b>, the setting that dominates industrial inspection and sorting, but breaks current counting models. Our automatic generation pipeline produces pixel-perfect labels, text prompts at several levels of detail, and visual exemplars at scale.
+                  <div class="mc-tally">
+                    <span><i>N</i><sub>scenes</sub> = 58,000</span>
+                    <span><i>N</i><sub>classes</sub> = 1,522</span>
+                    <span><i>N</i><sub>instances</sub> &gt; 4M</span>
                   </div>
 
-                  <div class="mixcount-highlights">
-                    <div class="mixcount-stat">
-                      <span class="mixcount-stat-value">58K</span>
-                      <span class="mixcount-stat-label">counting scenes</span>
-                    </div>
-                    <div class="mixcount-stat">
-                      <span class="mixcount-stat-value">1,522</span>
-                      <span class="mixcount-stat-label">object classes</span>
-                    </div>
-                    <div class="mixcount-stat">
-                      <span class="mixcount-stat-value">4M+</span>
-                      <span class="mixcount-stat-label">counting instances</span>
-                    </div>
-                    <div class="mixcount-stat">
-                      <span class="mixcount-stat-value">-18.3%</span>
-                      <span class="mixcount-stat-label">MAE on PairTally</span>
-                    </div>
-                    <div class="mixcount-stat">
-                      <span class="mixcount-stat-value">-20.14%</span>
-                      <span class="mixcount-stat-label">MAE on FSC-147</span>
-                    </div>
+                  <div class="project-text">
+                    <p>MixCount is a large synthetic dataset for <b>mixed-object, open-vocabulary counting</b>. This is the setting you meet in industrial inspection and sorting, and it is exactly where current counting models break down. An automatic generation pipeline gives us pixel-perfect labels, text prompts at several levels of detail, and visual exemplars, at scale.</p>
                   </div>
 
                   <project-page-section> Bridging the data gap </project-page-section>
-                  <div class="mixcount-prose">
-                    <p>Visual counting models often struggle in mixed-object scenes. Common failure modes include:</p>
-                    <p class="mixcount-indented"><b>(a)</b> Distinguishing <b>visually similar objects</b>, e.g. <i>big marbles</i> in PairTally.</p>
-                    <p class="mixcount-indented"><b>(b)</b> Recognizing <b>self-similar components</b> as a single entity, e.g. counting pairs of sunglasses rather than lenses.</p>
-                    <p class="mixcount-indented"><b>(c)</b> Ignoring <b>repetitive background patterns</b> and focusing on the queried object class.</p>
-                    <p>MixCount combines the scale of synthetic datasets with the photorealism of real-world 3D captures, while targeting these failure modes. As a result, training on MixCount yields about <b>20% lower error</b> on recent open-vocabulary counting benchmarks.</p>
+                  <div class="project-text">
+                    <p>Counting models trained on existing data tend to fail in mixed scenes in three typical ways:</p>
+                    <ol class="mc-failures">
+                      <li>They confuse <b>visually similar objects</b>, e.g. the <i>big marbles</i> in PairTally.</li>
+                      <li>They split <b>self-similar objects</b> into parts, e.g. counting lenses instead of pairs of sunglasses.</li>
+                      <li>They get distracted by <b>repetitive background patterns</b> instead of the queried class.</li>
+                    </ol>
+                    <p>MixCount combines the scale of synthetic data with the realism of real-world 3D captures, and targets these failure modes directly. Training on it lowers the counting error (MAE) by <b>18.3%</b> on PairTally and <b>20.1%</b> on FSC-147.</p>
                   </div>
-                  <figure class="mixcount-figure mixcount-figure-framed">
-                    <img src="../images/mixcount/bridging.png" alt="Bridging the data gap: MixCount training improves CountGD++ on PairTally, FSC-147, and MixCount">
+                  <figure class="project-figure">
+                    <img src="../images/mixcount/bridging.png" alt="CountGD++ predictions before and after training on MixCount, on PairTally, FSC-147 and MixCount">
+                    <figcaption><b>Figure 1.</b> CountGD++ before (top) and after (bottom) training on MixCount.</figcaption>
                   </figure>
-
-
 
                   <project-page-section> Dataset </project-page-section>
 
-                  <div class="mixcount-table-wrap">
-                    <table class="mixcount-compare-table">
+                  <div class="mc-table-wrap">
+                    <table class="project-table mc-table">
                       <thead>
                         <tr>
                           <th></th>
                           <th>FSC-147</th>
                           <th>PairTally</th>
                           <th>MCAC</th>
-                          <th>MixCount</th>
+                          <th class="mc-ours">MixCount</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
                           <td>Multiple object types per image</td>
-                          <td></td>
-                          <td class="mixcount-yes">✓</td>
-                          <td class="mixcount-yes">✓</td>
-                          <td class="mixcount-yes">✓</td>
+                          <td>&ndash;</td>
+                          <td>✓</td>
+                          <td>✓</td>
+                          <td class="mc-ours">✓</td>
                         </tr>
                         <tr>
                           <td>Fine-grained text prompts</td>
-                          <td></td>
-                          <td class="mixcount-yes">✓</td>
-                          <td></td>
-                          <td class="mixcount-yes">✓</td>
+                          <td>&ndash;</td>
+                          <td>✓</td>
+                          <td>&ndash;</td>
+                          <td class="mc-ours">✓</td>
                         </tr>
                         <tr>
                           <td>External visual exemplars</td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td class="mixcount-yes">✓</td>
+                          <td>&ndash;</td>
+                          <td>&ndash;</td>
+                          <td>&ndash;</td>
+                          <td class="mc-ours">✓</td>
                         </tr>
                         <tr>
                           <td>Segmentation &amp; bounding boxes</td>
-                          <td></td>
-                          <td></td>
-                          <td class="mixcount-yes">✓</td>
-                          <td class="mixcount-yes">✓</td>
+                          <td>&ndash;</td>
+                          <td>&ndash;</td>
+                          <td>✓</td>
+                          <td class="mc-ours">✓</td>
                         </tr>
-                        <tr>
+                        <tr class="mc-midrule">
                           <td># images</td>
                           <td>6,135</td>
                           <td>681</td>
                           <td>20K</td>
-                          <td><b>58,000</b></td>
+                          <td class="mc-ours">58K</td>
                         </tr>
                         <tr>
                           <td># object classes</td>
                           <td>147</td>
                           <td>98</td>
                           <td>343</td>
-                          <td><b>1,522</b></td>
+                          <td class="mc-ours">1,522</td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
 
-                  <div class="mixcount-inline-section">
-                    <p><b>Dataset features:</b> Each sample provides multiple visual exemplars per object (external crops and in-scene crops at different scales) together with <b>short, concise, and detailed</b> text descriptions, enabling flexible open-vocabulary counting prompts.</p>
-                    <figure class="mixcount-figure">
-                      <img src="../images/mixcount/features.png" alt="MixCount exemplars and tiered text descriptions">
-                    </figure>
+                  <div class="project-text">
+                    <span class="project-subheading">Exemplars and prompts</span>
+                    <p>Each object comes with several visual exemplars, both external crops and in-scene crops at different scales, together with <b>short, concise and detailed</b> text descriptions. Any of them can be used as a counting prompt.</p>
                   </div>
+                  <figure class="project-figure">
+                    <img src="../images/mixcount/features.png" alt="MixCount exemplars and tiered text descriptions">
+                    <figcaption><b>Figure 2.</b> Exemplars and the three levels of text description.</figcaption>
+                  </figure>
 
-                  <div class="mixcount-inline-section">
-                    <p><b>Annotations:</b> Every image comes with pixel-perfect counting supervision plus dense labels including instance and class segmentations, bounding boxes, depth, and normal maps.</p>
-                    <figure class="mixcount-figure">
-                      <img src="../images/mixcount/annotations.png" alt="MixCount dense annotations">
-                    </figure>
+                  <div class="project-text">
+                    <span class="project-subheading">Annotations</span>
+                    <p>Since everything is rendered, the labels are exact: on top of the count, every image has instance and class segmentations, bounding boxes, depth and normal maps.</p>
                   </div>
+                  <figure class="project-figure">
+                    <img src="../images/mixcount/annotations.png" alt="MixCount dense annotations">
+                    <figcaption><b>Figure 3.</b> Dense annotations provided with every image.</figcaption>
+                  </figure>
 
-                  <div class="mixcount-inline-section">
-                    <p><b>Data generator:</b> Our generator samples objects, distractors, environment, and camera placement to procedurally create photorealistic training samples. All assets are built from high-quality captures of real-world objects, materials, and lighting.</p>
-                    <figure class="mixcount-figure">
-                      <img src="../images/mixcount/data_generator.png" alt="MixCount automatic data generation pipeline">
-                    </figure>
+                  <div class="project-text">
+                    <span class="project-subheading">Generator</span>
+                    <p>The generator samples target objects, distractors, an environment and a camera, then renders the scene. All assets come from high-quality captures of real objects, materials and lighting, which keeps the images photorealistic.</p>
                   </div>
+                  <figure class="project-figure">
+                    <img src="../images/mixcount/data_generator.png" alt="MixCount automatic data generation pipeline">
+                    <figcaption><b>Figure 4.</b> Overview of the data generation pipeline.</figcaption>
+                  </figure>
 
                   <project-page-section> Citation </project-page-section>
                   <bibtex>
                     @article{dumery2026mixcount,<br>
                       <bibtex-body>
                       &nbsp;&nbsp;    title = {{The MixCount Dataset: Bridging the Data Gap for Open-Vocabulary Object Counting}},<br>
-                      &nbsp;&nbsp;    author = {Dumery, Corentin and Amini-Naieni, Niki and Naini, Shervin and Fua, Pascal},<br>
+                      &nbsp;&nbsp;    author = {Dumery, Corentin and Amini-Naieni, Niki and Fua, Pascal},<br>
                       &nbsp;&nbsp;    journal = {arXiv preprint arXiv:2605.18063},<br>
                       &nbsp;&nbsp;    year = {2026}<br>
                       </bibtex-body>
@@ -271,7 +259,7 @@
 
 
                   <project-page-section> Acknowledgements </project-page-section>
-                  <div class="mixcount-prose">
+                  <div class="project-text">
                     <p>We thank the following datasets and resources:
                     <a href="https://www.projectaria.com/datasets/dtc/">DTC</a>,
                     <a href="https://sites.google.com/view/infinitexture/home">VasTextures</a>,

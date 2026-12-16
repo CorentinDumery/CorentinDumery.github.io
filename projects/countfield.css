@@ -1,0 +1,181 @@
+/* CountField page. Shared text, figure and table styles live in ../stylesheet.css */
+
+:root {
+  --cf-serif: 'STIX Two Text', 'Times New Roman', Times, serif;
+  --cf-exemplar: #ffd400;
+}
+
+/* Looping illustration video at the end of the abstract */
+
+.cf-video {
+  display: block;
+  width: 40%;
+  margin: 1em auto 0;
+}
+
+/* Image + density overlay, revealed on hover or tap */
+
+.cf-field {
+  cursor: pointer;
+}
+
+.cf-view {
+  position: relative;
+  line-height: 0;
+}
+
+.cf-view img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cf-view .cf-density {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.cf-field:hover .cf-density,
+.cf-field.cf-show .cf-density {
+  opacity: 1;
+}
+
+.cf-box {
+  position: absolute;
+  border: 1.5px solid var(--cf-exemplar);
+  box-sizing: border-box;
+  transition: opacity 0.25s;
+}
+
+.cf-field:hover .cf-box,
+.cf-field.cf-show .cf-box {
+  opacity: 0;
+}
+
+.cf-count {
+  font-family: var(--cf-serif);
+  font-size: 1.05em;
+}
+
+.cf-count i {
+  font-family: inherit;
+}
+
+/* Results are laid out the same way in the teaser and in the real scenes:
+   single-view results side by side, multi-view results as one row of views */
+
+.cf-teaser,
+.cf-qualitative {
+  width: 80%;
+  margin: 0 auto;
+}
+
+.cf-qualitative {
+  margin: 0.5em auto 1em;
+}
+
+.cf-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cf-item {
+  margin-bottom: 0.75em;
+}
+
+.cf-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.cf-caption {
+  text-align: center;
+  font-size: 0.9em;
+  margin-top: 0.3em;
+}
+
+.cf-equation {
+  font-family: var(--cf-serif);
+  font-size: 1.3em;
+  text-align: center;
+  margin: 0.5em 0;
+}
+
+.cf-equation i,
+.cf-equation b {
+  font-family: inherit;
+}
+
+/* Synthetic dataset strip */
+
+.cf-synthetic {
+  width: 80%;
+  margin: 0.75em auto 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 4px;
+}
+
+/* Two rows of 4 scenes */
+.cf-synthetic > div {
+  width: calc((100% - 3 * 4px) / 4);
+}
+
+.cf-synthetic .cf-view {
+  margin-bottom: 3px;
+}
+
+.cf-synthetic span {
+  display: block;
+  text-align: center;
+  font-family: var(--cf-serif);
+}
+
+.cf-synthetic span i {
+  font-family: inherit;
+}
+
+/* Results table */
+
+.cf-table-wrap {
+  width: 80%;
+  margin: 0.75em auto 0.25em;
+  overflow-x: auto;
+}
+
+.cf-table {
+  font-size: 0.8em;
+}
+
+.cf-table th,
+.cf-table td {
+  padding: 0.3em 0.35em;
+}
+
+.cf-table .cf-group th {
+  padding-bottom: 0;
+}
+
+.cf-table .cf-midrule td {
+  border-top: 1px solid #222;
+}
+
+.cf-table .cf-ours td:first-child {
+  font-weight: bold;
+}
+
+@media (max-width: 820px) {
+  .cf-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}

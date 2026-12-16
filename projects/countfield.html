@@ -1,0 +1,244 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <div class="header-background">
+    <img id="header_background" src="../images/delaunay.png"/>
+    </div>
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <title>CountField | Corentin Dumery</title>
+
+    <meta name="author" content="Corentin Dumery">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="countfield.css">
+    <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+  </head>
+
+
+  <body>
+
+    <div class="navbar">
+      <a href="../index.html">Corentin Dumery</a>
+      <a href="../about/experience.html">Experience</a>
+      <a href="../about/gallery.html">Gallery</a>
+      <a href="../about/blog.html">Blog</a>
+    </div>
+
+    <div class="navbar-spacer"></div>
+
+    <table class="page-first-section" style="width:100%;max-width:900px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;" ><tbody>
+        <tr style="padding:0px">
+          <td style="padding:0px">
+            <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;" bgcolor="#ffffff"><tbody>
+              <tr style="padding:0px">
+                <td style="padding:2.5%;padding-bottom:1.5%;width:100%;vertical-align:middle;">
+
+                  <div class="project-page-header">
+                  <h1> CountField: Counting Occluded Objects <br>via 3D Density Field </h1>
+                  <h4>
+                  <strong>Corentin Dumery</strong><sup>1</sup>,
+                  <a href="https://openreview.net/profile?id=~Peiyu_Liu6">Peiyu Liu</a><sup>1</sup>,
+                  <a href="https://aoxiangfan.github.io/">Aoxiang Fan</a><sup>1</sup>,
+                  <a href="https://reuben.ox.ac.uk/people/niki-amini-naieni">Niki Amini-Naieni</a><sup>2</sup>,
+                  <a href="https://openreview.net/profile?id=~Oliver_Heinimann1">Oliver Heinimann</a><sup>1</sup>,
+                  <a href="https://people.epfl.ch/pascal.fua">Pascal Fua</a><sup>1</sup>
+                  <br>
+                  <br>
+                  <sup>1</sup><img src="../images/epfl-red.png" style="height: 30px; vertical-align: middle; padding: 5px; padding-right: 20px;">
+                  <sup>2</sup><img src="../images/oxford.png" style="height: 30px; vertical-align: middle; padding: 5px;">
+                  <br></h4>
+                  </div>
+
+                  <div class="horizontal-bar" style="width: 66%; margin: auto;">
+                    <a class="horizontal-bar-item" href="https://arxiv.org/abs/2612.24165">
+                      <div class="icon-text">
+                        <img src="../images/paper.png" style="height: 30px;">
+                        <span>Paper</span>
+                      </div>
+                    </a>
+                    <!-- TODO: link once released -->
+                    <div class="horizontal-bar-item horizontal-bar-soon">
+                      <div class="icon-text">
+                        <img src="../images/github.png" style="height: 30px;">
+                        <span>Code<br><small>coming soon</small></span>
+                      </div>
+                    </div>
+                    <!-- TODO: link once released -->
+                    <div class="horizontal-bar-item horizontal-bar-soon">
+                      <div class="icon-text">
+                        <img src="../images/dataset.png" style="height: 30px;">
+                        <span>Dataset<br><small>coming soon</small></span>
+                      </div>
+                    </div>
+                  </div>
+                  <br>
+
+
+                  <div class="cf-teaser">
+                    <div class="cf-pair">
+                      <div class="cf-item">
+                        <div class="cf-field"><div class="cf-view"><img src="../images/countfield/teaser/gums5_rgb_0.jpg" alt="Gums in a bowl"><img class="cf-density" src="../images/countfield/teaser/gums5_density_0.png" alt=""></div></div>
+                        <div class="cf-caption"><span class="cf-count"><i>N</i><sub>gt</sub> = 185, <i>N</i><sub>pred</sub> = 181</span></div>
+                      </div>
+                      <div class="cf-item">
+                        <div class="cf-field"><div class="cf-view"><img src="../images/countfield/teaser/corn_rgb_0.jpg" alt="Corn on a plate"><img class="cf-density" src="../images/countfield/teaser/corn_density_0.png" alt=""><span class="cf-box" style="left:62.0%;top:45.1%;width:4.1%;height:4.0%"></span></div></div>
+                        <div class="cf-caption"><span class="cf-count"><i>N</i><sub>gt</sub> = 680, <i>N</i><sub>pred</sub> = 722</span></div>
+                      </div>
+                    </div>
+                    <div class="cf-item">
+                      <div class="cf-field cf-strip"><div class="cf-view"><img src="../images/countfield/teaser/pong_rgb_0.jpg" alt="Ping-pong balls, view 1"><img class="cf-density" src="../images/countfield/teaser/pong_density_0.png" alt=""><span class="cf-box" style="left:12.4%;top:38.5%;width:24.8%;height:25.0%"></span><span class="cf-box" style="left:40.2%;top:59.3%;width:25.5%;height:24.5%"></span></div><div class="cf-view"><img src="../images/countfield/teaser/pong_rgb_1.jpg" alt="Ping-pong balls, view 2"><img class="cf-density" src="../images/countfield/teaser/pong_density_1.png" alt=""></div><div class="cf-view"><img src="../images/countfield/teaser/pong_rgb_2.jpg" alt="Ping-pong balls, view 3"><img class="cf-density" src="../images/countfield/teaser/pong_density_2.png" alt=""></div><div class="cf-view"><img src="../images/countfield/teaser/pong_rgb_3.jpg" alt="Ping-pong balls, view 4"><img class="cf-density" src="../images/countfield/teaser/pong_density_3.png" alt=""></div></div>
+                      <div class="cf-caption"><span class="cf-count"><i>N</i><sub>gt</sub> = 19, <i>N</i><sub>pred</sub> = 18</span></div>
+                    </div>
+                  </div>
+
+                  <project-page-section> Abstract </project-page-section>
+                  <div class="project-text">
+                    <p>Most visual counting methods assume that every object is at least partially visible. This is not true for objects stored in bulk, which are packed into containers or piled into stacks so that <b>most of them are hidden</b>. We introduce a feed-forward method that can count such objects from <b>even a single image</b>, without knowing <i>a priori</i> the volume of an individual object.</p>
+                    <p>We reformulate counting as the estimation of a <b>3D density field</b>, expressed in objects per unit volume, whose integral is the total count. We supervise this field directly in 3D, producing an interpretable estimate of where objects lie. When additional views or object exemplars are available, they can be used to refine the prediction. Trained only on physically simulated scenes, our approach generalizes to real images and unseen object categories. It outperforms the previous 3D counting method, a feed-forward variant of it, state-of-the-art vision-language models, and human annotators, while being faster and requiring far fewer views.</p>
+                  </div>
+
+                  <video class="cf-video" muted autoplay loop playsinline src="../images/countfield/teaser.mp4"></video>
+
+                  <project-page-section> Counting as a 3D density field </project-page-section>
+                  <div class="project-text">
+                    <p><a href="stacks.html">Previous 3D counting methods</a> estimate the volume of the stack, the fraction of it occupied by objects, and the volume of a single object separately. Each of these requires its own assumptions: many calibrated views, segmentation masks, a known object size, and a uniform density inside the stack.</p>
+                    <p>CountField instead places an isotropic Gaussian on every object, visible or not, and sums them into a density field <i>&rho;</i> expressed in objects per unit volume. Since each Gaussian integrates to one, the count is simply</p>
+                    <div class="cf-equation"><i>N</i> = &int; <i>&rho;</i>(<b>x</b>) d<b>x</b></div>
+                    <p>so none of the intermediate quantities need to be measured. Because the field lives in 3D rather than in image space, it can account for objects that no camera sees, and it shows <i>where</i> the model believes the objects are.</p>
+                  </div>
+                  <figure class="project-figure">
+                    <img src="../images/countfield/pipeline.png" alt="CountField pipeline: feature extraction, localization, density">
+                    <figcaption><b>Pipeline.</b> Images are lifted to 3D with Depth Anything 3 and encoded with DINOv3. A localization model predicts a region of interest &Omega;, which is discretized into voxels where a density model predicts <i>&rho;&#770;</i>. Its integral is the count <i>N&#770;</i>.</figcaption>
+                  </figure>
+                  <div class="project-text">
+                    <p>Both models accept any number of views and exemplars. With a single image and no exemplar, CountField still returns a count, and each additional view or exemplar refines it.</p>
+                  </div>
+
+                  <project-page-section> A dataset of hidden objects </project-page-section>
+                  <div class="project-text">
+                    <p>Hidden objects cannot be annotated in real images, so we train only on synthetic data. Building on the <a href="mixcount.html">MixCount</a> generator, we drop objects into containers or onto piles with physical simulation, and keep the 3D position of <b>every</b> object, including the ones buried at the bottom. The dataset contains <b>132,000 scenes</b> rendered from five viewpoints each, with object categories disjoint across the train, validation and test splits. Hover over a scene to see its ground-truth density field.</p>
+                  </div>
+                  <div class="cf-synthetic">
+                    <div><div class="cf-field"><div class="cf-view"><img src="../images/countfield/synthetic/D2_scene_25408_cam_000.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D2_scene_25408_cam_000_density.png" alt=""></div><div class="cf-view"><img src="../images/countfield/synthetic/D2_scene_25408_cam_002.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D2_scene_25408_cam_002_density.png" alt=""></div></div><span><i>N</i> = 2011</span></div>
+                    <div><div class="cf-field"><div class="cf-view"><img src="../images/countfield/synthetic/D3_scene_1311_cam_000.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D3_scene_1311_cam_000_density.png" alt=""></div><div class="cf-view"><img src="../images/countfield/synthetic/D3_scene_1311_cam_002.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D3_scene_1311_cam_002_density.png" alt=""></div></div><span><i>N</i> = 575</span></div>
+                    <div><div class="cf-field"><div class="cf-view"><img src="../images/countfield/synthetic/D1_scene_1581_cam_000.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D1_scene_1581_cam_000_density.png" alt=""></div><div class="cf-view"><img src="../images/countfield/synthetic/D1_scene_1581_cam_002.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D1_scene_1581_cam_002_density.png" alt=""></div></div><span><i>N</i> = 390</span></div>
+                    <div><div class="cf-field"><div class="cf-view"><img src="../images/countfield/synthetic/D2_scene_34847_cam_000.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D2_scene_34847_cam_000_density.png" alt=""></div><div class="cf-view"><img src="../images/countfield/synthetic/D2_scene_34847_cam_002.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D2_scene_34847_cam_002_density.png" alt=""></div></div><span><i>N</i> = 1703</span></div>
+                    <div><div class="cf-field"><div class="cf-view"><img src="../images/countfield/synthetic/D3_scene_18971_cam_000.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D3_scene_18971_cam_000_density.png" alt=""></div><div class="cf-view"><img src="../images/countfield/synthetic/D3_scene_18971_cam_002.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D3_scene_18971_cam_002_density.png" alt=""></div></div><span><i>N</i> = 264</span></div>
+                    <div><div class="cf-field"><div class="cf-view"><img src="../images/countfield/synthetic/D1_scene_10428_cam_000.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D1_scene_10428_cam_000_density.png" alt=""></div><div class="cf-view"><img src="../images/countfield/synthetic/D1_scene_10428_cam_002.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D1_scene_10428_cam_002_density.png" alt=""></div></div><span><i>N</i> = 15</span></div>
+                    <div><div class="cf-field"><div class="cf-view"><img src="../images/countfield/synthetic/D2_scene_7199_cam_000.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D2_scene_7199_cam_000_density.png" alt=""></div><div class="cf-view"><img src="../images/countfield/synthetic/D2_scene_7199_cam_002.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D2_scene_7199_cam_002_density.png" alt=""></div></div><span><i>N</i> = 2114</span></div>
+                    <div><div class="cf-field"><div class="cf-view"><img src="../images/countfield/synthetic/D1_scene_1077_cam_000.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D1_scene_1077_cam_000_density.png" alt=""></div><div class="cf-view"><img src="../images/countfield/synthetic/D1_scene_1077_cam_002.jpg" alt=""><img class="cf-density" src="../images/countfield/synthetic/D1_scene_1077_cam_002_density.png" alt=""></div></div><span><i>N</i> = 587</span></div>
+                  </div>
+
+                  <project-page-section> Results </project-page-section>
+                  <div class="project-text">
+                    <p>On real scenes, CountField reaches <b>70.7%</b> of predictions within 25% of the true count from five views, against 49.0% for Claude Opus 5.5 and 20.7% for <a href="stacks.html">3DC</a>, which needs more than 30 calibrated views and takes almost 8 minutes per scene. CountField takes about half a second. From a single view it is also more accurate than human annotators, even when their estimates are averaged.</p>
+                  </div>
+
+                  <div class="cf-table-wrap">
+                    <table class="project-table cf-table">
+                      <thead>
+                        <tr class="cf-group">
+                          <th></th>
+                          <th></th>
+                          <th colspan="4">3DC-Real</th>
+                          <th colspan="3">CountField-Synth</th>
+                        </tr>
+                        <tr>
+                          <th>Method</th>
+                          <th>Views</th>
+                          <th>Acc<sub>25</sub> &uarr;</th>
+                          <th>sMAPE &darr;</th>
+                          <th>NAE &darr;</th>
+                          <th>Time (s)</th>
+                          <th>Acc<sub>25</sub> &uarr;</th>
+                          <th>sMAPE &darr;</th>
+                          <th>NAE &darr;</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>3DC</td><td>30+</td><td>20.69</td><td>65.17</td><td>0.478</td><td>467.0</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+                        <tr class="cf-midrule cf-ours"><td>Ours</td><td>5</td><td><b>70.69</b></td><td><b>25.41</b></td><td><b>0.249</b></td><td>0.55</td><td><b>68.50</b></td><td><b>20.18</b></td><td><b>0.205</b></td></tr>
+                        <tr><td>3DC*</td><td>5</td><td>46.55</td><td>47.44</td><td>0.811</td><td><b>0.52</b></td><td>54.00</td><td>30.03</td><td>0.324</td></tr>
+                        <tr><td>Gemma4 12B</td><td>5</td><td>12.4</td><td>93.7</td><td>0.754</td><td>35.0</td><td>5.7</td><td>149.1</td><td>0.812</td></tr>
+                        <tr><td>Opus 5.5</td><td>5</td><td>49.0</td><td>31.9</td><td>0.281</td><td>7.9</td><td>33.7</td><td>56.5</td><td>0.430</td></tr>
+                        <tr><td>Qwen3VL-8B</td><td>5</td><td>7.9</td><td>127.7</td><td>0.747</td><td>11.0</td><td>2.8</td><td>163.1</td><td>0.869</td></tr>
+                        <tr class="cf-midrule cf-ours"><td>Ours</td><td>1</td><td><b>51.72</b></td><td><b>33.43</b></td><td><b>0.358</b></td><td>0.25</td><td><b>53.50</b></td><td><b>28.54</b></td><td><b>0.317</b></td></tr>
+                        <tr><td>Human</td><td>1</td><td>22.67</td><td>69.72</td><td>0.531</td><td>16.8</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+                        <tr><td>Human avg.</td><td>1</td><td>32.76</td><td>48.34</td><td>0.367</td><td>16.8</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+                        <tr><td>3DC*</td><td>1</td><td>36.21</td><td>53.80</td><td>0.900</td><td><b>0.23</b></td><td>45.00</td><td>40.69</td><td>0.416</td></tr>
+                        <tr><td>Gemma4 12B</td><td>1</td><td>12.1</td><td>94.5</td><td>0.610</td><td>12.3</td><td>4.3</td><td>141.5</td><td>0.994</td></tr>
+                        <tr><td>Opus 5.5</td><td>1</td><td>40.7</td><td>41.7</td><td>0.368</td><td>6.3</td><td>23.5</td><td>77.0</td><td>0.518</td></tr>
+                        <tr><td>Qwen3VL-8B</td><td>1</td><td>9.0</td><td>114.2</td><td>0.728</td><td>5.6</td><td>2.6</td><td>163.0</td><td>0.870</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="project-text">
+                    <span class="project-subheading">Real scenes</span>
+                    <p>Projected back into the input views, the predicted field concentrates on the objects and fills the hidden interior of containers. Exemplars are shown in yellow.</p>
+                  </div>
+                  <div class="cf-qualitative">
+                    <div class="cf-pair">
+                      <div class="cf-item">
+                        <div class="cf-field"><div class="cf-view"><img src="../images/countfield/qualitative/chocolates2_rgb_0.jpg" alt="Chocolates"><img class="cf-density" src="../images/countfield/qualitative/chocolates2_density_0.png" alt=""></div></div>
+                        <div class="cf-caption">1 view, 0 exemplars &middot; <span class="cf-count"><i>N</i><sub>gt</sub> = 131, <i>N</i><sub>pred</sub> = 118</span></div>
+                      </div>
+                      <div class="cf-item">
+                        <div class="cf-field"><div class="cf-view"><img src="../images/countfield/qualitative/chickpeas2_rgb_0.jpg" alt="Chickpeas"><img class="cf-density" src="../images/countfield/qualitative/chickpeas2_density_0.png" alt=""><span class="cf-box" style="left:43.9%;top:47.0%;width:2.8%;height:3.6%"></span></div></div>
+                        <div class="cf-caption">1 view, 1 exemplar &middot; <span class="cf-count"><i>N</i><sub>gt</sub> = 912, <i>N</i><sub>pred</sub> = 1041</span></div>
+                      </div>
+                    </div>
+                    <div class="cf-item">
+                      <div class="cf-field cf-strip"><div class="cf-view"><img src="../images/countfield/qualitative/beans_rgb_0.jpg" alt="Beans, view 1"><img class="cf-density" src="../images/countfield/qualitative/beans_density_0.png" alt=""><span class="cf-box" style="left:47.8%;top:38.0%;width:6.0%;height:3.2%"></span></div><div class="cf-view"><img src="../images/countfield/qualitative/beans_rgb_1.jpg" alt="Beans, view 2"><img class="cf-density" src="../images/countfield/qualitative/beans_density_1.png" alt=""></div><div class="cf-view"><img src="../images/countfield/qualitative/beans_rgb_2.jpg" alt="Beans, view 3"><img class="cf-density" src="../images/countfield/qualitative/beans_density_2.png" alt=""></div><div class="cf-view"><img src="../images/countfield/qualitative/beans_rgb_3.jpg" alt="Beans, view 4"><img class="cf-density" src="../images/countfield/qualitative/beans_density_3.png" alt=""></div></div>
+                      <div class="cf-caption">4 views, 1 exemplar &middot; <span class="cf-count"><i>N</i><sub>gt</sub> = 207, <i>N</i><sub>pred</sub> = 224</span></div>
+                    </div>
+                    <div class="cf-item">
+                      <div class="cf-field cf-strip"><div class="cf-view"><img src="../images/countfield/qualitative/puzzle_rgb_0.jpg" alt="Puzzle pieces, view 1"><img class="cf-density" src="../images/countfield/qualitative/puzzle_density_0.png" alt=""><span class="cf-box" style="left:49.3%;top:34.4%;width:10.7%;height:12.6%"></span></div><div class="cf-view"><img src="../images/countfield/qualitative/puzzle_rgb_1.jpg" alt="Puzzle pieces, view 2"><img class="cf-density" src="../images/countfield/qualitative/puzzle_density_1.png" alt=""><span class="cf-box" style="left:49.7%;top:65.2%;width:4.2%;height:4.1%"></span></div><div class="cf-view"><img src="../images/countfield/qualitative/puzzle_rgb_2.jpg" alt="Puzzle pieces, view 3"><img class="cf-density" src="../images/countfield/qualitative/puzzle_density_2.png" alt=""></div><div class="cf-view"><img src="../images/countfield/qualitative/puzzle_rgb_3.jpg" alt="Puzzle pieces, view 4"><img class="cf-density" src="../images/countfield/qualitative/puzzle_density_3.png" alt=""></div></div>
+                      <div class="cf-caption">4 views, 2 exemplars &middot; <span class="cf-count"><i>N</i><sub>gt</sub> = 1000, <i>N</i><sub>pred</sub> = 1036</span></div>
+                    </div>
+                    <div class="cf-item">
+                      <div class="cf-field cf-strip"><div class="cf-view"><img src="../images/countfield/qualitative/beads3_rgb_0.jpg" alt="Beads, view 1"><img class="cf-density" src="../images/countfield/qualitative/beads3_density_0.png" alt=""><span class="cf-box" style="left:58.1%;top:51.4%;width:2.3%;height:3.0%"></span></div><div class="cf-view"><img src="../images/countfield/qualitative/beads3_rgb_1.jpg" alt="Beads, view 2"><img class="cf-density" src="../images/countfield/qualitative/beads3_density_1.png" alt=""><span class="cf-box" style="left:42.2%;top:45.4%;width:3.2%;height:4.4%"></span></div><div class="cf-view"><img src="../images/countfield/qualitative/beads3_rgb_2.jpg" alt="Beads, view 3"><img class="cf-density" src="../images/countfield/qualitative/beads3_density_2.png" alt=""><span class="cf-box" style="left:35.9%;top:29.5%;width:3.3%;height:4.1%"></span></div><div class="cf-view"><img src="../images/countfield/qualitative/beads3_rgb_3.jpg" alt="Beads, view 4"><img class="cf-density" src="../images/countfield/qualitative/beads3_density_3.png" alt=""><span class="cf-box" style="left:41.0%;top:51.0%;width:2.0%;height:2.4%"></span></div></div>
+                      <div class="cf-caption">4 views, 4 exemplars &middot; <span class="cf-count"><i>N</i><sub>gt</sub> = 191, <i>N</i><sub>pred</sub> = 193</span></div>
+                    </div>
+                  </div>
+
+                  <div class="project-text">
+                    <span class="project-subheading">Views, occlusion and speed</span>
+                    <p>Accuracy improves with more views and exemplars, with diminishing returns beyond three views and two exemplars. CountField stays around 70% accuracy until 70% of the objects are hidden from the reference view. Beyond that, scenes are mostly objects inside packaging, which is the main limitation of the approach: if almost nothing is visible, there is too little evidence to infer the rest.</p>
+                  </div>
+                  <figure class="project-figure">
+                    <img src="../images/countfield/input_analysis.png" alt="Accuracy versus number of views and exemplars, occlusion threshold, and runtime">
+                  </figure>
+
+                  <project-page-section> Citation </project-page-section>
+                  <bibtex>
+                    @article{dumery2026countfield,<br>
+                      <bibtex-body>
+                      &nbsp;&nbsp;    title = {{CountField: Counting Occluded Objects via 3D Density Field}},<br>
+                      &nbsp;&nbsp;    author = {Dumery, Corentin and Liu, Peiyu and Fan, Aoxiang and Amini-Naieni, Niki and Heinimann, Oliver and Fua, Pascal},<br>
+                      &nbsp;&nbsp;    journal = {arXiv preprint arXiv:2612.24165},<br>
+                      &nbsp;&nbsp;    year = {2026}<br>
+                      </bibtex-body>
+                    }
+                    </bibtex>
+
+                <br><br>
+                </td>
+              </tr>
+
+
+            </tbody></table>
+
+<script>
+// Tap to toggle the density field on touch screens; hover handles it elsewhere.
+document.querySelectorAll('.cf-field').forEach(function (field) {
+  field.addEventListener('click', function () {
+    field.classList.toggle('cf-show');
+  });
+});
+</script>
+
+</body>
+</html>
