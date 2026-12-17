@@ -1,10 +1,7 @@
-/* MixCount page. Colors are taken from the paper figures:
-   purple detection boxes and lavender count labels. */
+/* MixCount page. The lavender matches the count labels in the paper figures. */
 
 :root {
-  --mc-box: #7d3cdf;
   --mc-label: #dfd0f7;
-  --mc-ink: rgba(20, 40, 40, 1.0);
   --mc-serif: 'STIX Two Text', 'Times New Roman', Times, serif;
 }
 
@@ -49,27 +46,12 @@
   flex: 0 0 auto;
   display: block;
   line-height: 0;
-  position: relative;
 }
 
 .mixcount-teaser-track img {
   width: 150px;
   height: 150px;
   display: block;
-}
-
-/* Hovered sample gets a detection box, like in the paper figures */
-.mixcount-teaser-track a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 3px solid var(--mc-box);
-  opacity: 0;
-  transition: opacity 0.12s;
-}
-
-.mixcount-teaser-track a:hover::after {
-  opacity: 1;
 }
 
 @keyframes mixcount-scroll-left {
